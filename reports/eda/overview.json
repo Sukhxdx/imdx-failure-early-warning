@@ -1,0 +1,55 @@
+{
+  "data_path": "data/raw/train.csv",
+  "schema": {
+    "n_rows": 40000,
+    "n_columns": 20,
+    "columns": [
+      "job_id",
+      "tenant_id",
+      "file_type",
+      "size_mb",
+      "protocol",
+      "source",
+      "region",
+      "job_start_ts",
+      "hour_of_day",
+      "day_of_week",
+      "concurrent_jobs",
+      "queue_depth",
+      "dest_latency_ms",
+      "chunk_size_mb",
+      "quota_warning",
+      "actual_duration_s",
+      "retry_count",
+      "partial_bytes_transferred",
+      "error_code",
+      "failed"
+    ],
+    "missing_expected_columns": [],
+    "unexpected_columns": [],
+    "duplicate_rows": 0,
+    "duplicate_job_id": 0
+  },
+  "time": {
+    "rows": 40000,
+    "unparsed_timestamps": 0,
+    "min_timestamp_utc": "2026-01-01 00:01:00+00:00",
+    "max_timestamp_utc": "2026-06-30 23:54:00+00:00",
+    "hour_of_day_mismatches": 0,
+    "day_of_week_mismatches": 0,
+    "n_tenants": 60
+  },
+  "target_counts": {
+    "0": 31821,
+    "1": 8179
+  },
+  "error_code_alignment": {
+    "null_error_code": 31821,
+    "successes": 31821,
+    "failures_with_no_code": 0,
+    "successes_with_a_code": 0
+  },
+  "null_columns": [
+    "error_code"
+  ]
+}
