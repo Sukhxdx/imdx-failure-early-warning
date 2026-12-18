@@ -102,7 +102,7 @@ Docker also returned 200 on `GET /health` and 422 on `size_mb: -1`. The first im
 | R6 | `drift_report.py` on our own validation weeks | Done | `reports/drift_validation_weeks.md` |
 | R7 | top 3 faithful reasons | Done | `imdx/models.py`; `test_linear_contributions_add_up_to_the_logit`; tree path `test_tree_pred_contrib_matches_raw_score` |
 | R8 | API, batch under 2 s, 422, public URL | Partial | local and Docker timings above; 422 covered by `test_negative_size_is_422`. Public URL not deployed |
-| R9 | `make predict` writes `job_id,p_fail,decision` | Done in code | `imdx/predict_cli.py`; `test_cli_columns_and_odd_rows`. Re-checked from a clean clone when that clone is recorded below |
+| R9 | `make predict` writes `job_id,p_fail,decision` | Done | `imdx/predict_cli.py`; `test_cli_columns_and_odd_rows`. Clean clone check below |
 
 ## Stand-ins and assumptions
 
@@ -143,7 +143,11 @@ Hugging Face Spaces is the other option: Docker SDK, and set the Space port to 7
 
 ## Clean clone
 
-From a new directory, with the system OpenMP library already installed on macOS:
+I cloned this repo into a new directory, created a new virtualenv, installed `requirements.txt`, deleted `artifacts/model.joblib`, and ran `make run`. That retrained the artifact. June AUC was 0.6316 and cost was 1.6049, the same headline as `reports/results.md`.
+
+I then built a 300-row `future.csv` with only the 15 known-at-start columns. Twenty rows had July or August 2026 timestamps with hour and weekday set from the new timestamp. One row had `tenant_999`, one had file type `avro`, one had `size_mb` 9000000. `make predict` wrote `job_id,p_fail,decision` in the same order. The three odd rows were decision -1. The later-date rows were not. `make test` passed 15 tests. `make drift-weeks` exited 0.
+
+Repeat of that check, on macOS after `brew install libomp`:
 
 ```bash
 git clone <repo-url> imdx-check
