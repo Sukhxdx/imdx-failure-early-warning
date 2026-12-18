@@ -4,6 +4,10 @@ A warning, at job start, that a transfer is likely to fail. The champion is logi
 
 The served model is fit on jobs before 1 June 2026 and saved at `artifacts/model.joblib`. Version: `imdx-failwarn-logreg_eng-7832ebc4`.
 
+Live API (Render, Docker, free instance, Singapore): https://imdx-failure-early-warning-o4bd.onrender.com
+
+`GET /health` returned 200 with that model version. A valid `POST /predict` returned 200. `size_mb: -1` returned 422. A warm batch of 1000 rows returned 200 but took 4.090 s, 3.246 s, and 3.506 s from this machine. That is over the 2 second target. The same batch was about 0.03–0.05 s in local Docker, so the gap is the free host and the network, not the model. The free instance also sleeps when idle; the first request after sleep is slower than these warm numbers. I did not measure that cold start.
+
 ## Quickstart
 
 Python 3.11. On macOS, LightGBM needs OpenMP once per machine:
@@ -101,7 +105,7 @@ Docker also returned 200 on `GET /health` and 422 on `size_mb: -1`. The first im
 | R5 | cost threshold and abstain | Done | `imdx/config.py` `THRESHOLD`; `imdx/ood.py`; `tests/test_rules.py` |
 | R6 | `drift_report.py` on our own validation weeks | Done | `reports/drift_validation_weeks.md` |
 | R7 | top 3 faithful reasons | Done | `imdx/models.py`; `test_linear_contributions_add_up_to_the_logit`; tree path `test_tree_pred_contrib_matches_raw_score` |
-| R8 | API, batch under 2 s, 422, public URL | Partial | local and Docker timings above; 422 covered by `test_negative_size_is_422`. Public URL not deployed |
+| R8 | API, batch under 2 s, 422, public URL | Partial | https://imdx-failure-early-warning-o4bd.onrender.com — health 200, predict 200, `size_mb` -1 is 422. Warm 1000-row batch on the free host was 3.2–4.1 s, over 2 s. Local Docker was under 2 s |
 | R9 | `make predict` writes `job_id,p_fail,decision` | Done | `imdx/predict_cli.py`; `test_cli_columns_and_odd_rows`. Clean clone check below |
 
 ## Stand-ins and assumptions
@@ -115,21 +119,20 @@ Docker also returned 200 on `GET /health` and 422 on `size_mb: -1`. The first im
 | Unseen tenant goes to review | The brief's rule. `ABSTAIN_ON_UNSEEN_TENANT=0` turns it off. Default is on. |
 | Flag cuts came from EDA | 1 GB, queue 100, concurrent 15, latency 500 ms, hours 02–04, on all six months. Dev AUC 0.6283 vs 0.6158 for in-fold quantile bins. |
 | `future.csv` in my own check is not the grader's file | I edit training rows. Dates after 30 June 2026 are allowed and are not themselves a review. |
-| Free host | Not deployed. Cold start and memory limits are unmeasured. The image does not train at startup; it loads `artifacts/model.joblib`. |
+| Free host | Deployed on Render's free Docker plan in Singapore. It sleeps when idle. Warm 1000-row batch from this network was 3.2–4.1 s. Cold start after sleep was not timed. The image loads `artifacts/model.joblib` and does not train on boot. |
 | Reasons | Champion uses coefficient x (value - training mean). TreeSHAP via LightGBM `pred_contrib` is tested and is not what `/predict` returns. |
 | Artifact is committed | Serving and `make predict` work without training. `make run` still rebuilds it from `data/train.csv`. |
 | Pins | `requirements.txt` is pinned, including pandas 3.1.2. `httpx` is there because the API tests use it. |
 
 ## Not run
 
-- Public deployment. No Render or Hugging Face token was available in this environment.
-- Any load test past one batch of 1000 rows.
+- A load test larger than 1000 rows.
+- The cold start after the free instance has gone to sleep.
 - The grader's hidden `future.csv`.
-- A second Docker host. I ran `docker build` and `docker run` locally only.
 
-## Deploy this image (about 10 minutes)
+## Deploy this image
 
-I did not deploy it. These are the steps, using the public GitHub repo.
+The service is already live at https://imdx-failure-early-warning-o4bd.onrender.com (`render.yaml`, free Docker web service). If it has to be created again:
 
 1. Push `main` to GitHub.
 2. Open https://dashboard.render.com and sign in.

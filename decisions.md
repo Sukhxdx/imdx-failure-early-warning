@@ -135,7 +135,7 @@ LightGBM's reasons use the booster's `pred_contrib` (TreeSHAP). The champion doe
 
 The first Docker run failed because the slim image has no `libgomp.so.1`, which LightGBM needs even to import. I installed `libgomp1` in the image and ran it again. The README has the timings from that run.
 
-There is no public URL. I had no host credentials, and I am not inventing one. The README has the steps to put the same image on Render.
+The API is deployed from the Docker image on Render's free plan: https://imdx-failure-early-warning-o4bd.onrender.com . Health, a normal predict, and a 422 for `size_mb` -1 all matched the local checks. A warm batch of 1000 rows took 3.2–4.1 seconds from here, which misses the 2 second target. Local Docker did the same batch in under 0.05 seconds, so I am not calling the model slow. The free host is.
 
 The `future.csv` I use to check `make predict` is 300 training rows that I edited. It is not the grader's file.
 
