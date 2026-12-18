@@ -1,61 +1,158 @@
 # IMDX failure early warning
 
-Track 3 (AI / ML) internship assignment for Tecmotiv Solutions.
+A warning, at job start, that a transfer is likely to fail. The champion is logistic regression (`logreg_eng`, C=0.03, no calibrator). On the June holdout its AUC is 0.6316 and its mean cost is 1.6049 per job, against 1.6034 for alerting every job. It does not beat "alert everyone" at the brief's costs. Details and the plots are in `decisions.md`.
 
-The goal is a warning, at job start, that an IMDX file-transfer job is likely to fail. This repository currently contains the project layout, the provided training data, and a reproducible exploratory data analysis. Modelling, calibration, the decision rule, drift checks, explanations, and the API are not built yet.
+The served model is fit on jobs before 1 June 2026 and saved at `artifacts/model.joblib`. Version: `imdx-failwarn-logreg_eng-7832ebc4`.
 
-## Assumptions
+## Quickstart
 
-- The only training data is the assignment file `train.csv` (40,000 jobs, 1 January to 30 June 2026). It lives in the repo at `data/raw/train.csv`. Scripts do not read a machine-specific path.
-- Column roles follow `data/data_dictionary.md` and are encoded in `src/imdx/columns.py`.
-- `actual_duration_s`, `retry_count`, `partial_bytes_transferred`, and `error_code` are known only after the job finishes. They stay in the training file so leakage can be measured later, and they are excluded from features.
-- `job_id` is an identifier, not a feature.
-- The stated failure rate is about 20% on purpose. This EDA does not resample.
-- `hour_of_day` and `day_of_week` are kept even though they are derived from `job_start_ts`. Dropping one of them is a later modelling decision.
-- `tenant_id` is allowed as an input because it is known at job start. Future jobs may come from unseen tenants, so a model should not depend on memorising tenant rates.
-- Empty `error_code` means no error was recorded. It is still leakage.
-- Python 3.11 is the interpreter this environment was checked with. The repo does not pin a local virtualenv path.
+Python 3.11. On macOS, LightGBM needs OpenMP once per machine:
 
-## Layout
-
-```
-data/data_dictionary.md     column definitions from the brief
-data/raw/train.csv          provided training jobs
-src/imdx/                   shared column roles and repo-relative paths
-scripts/eda.py              exploratory data analysis
-reports/eda/                tables and summary written by the EDA script
-requirements.txt            pinned runtime for this stage
-AI_USAGE_LOG.md             record of AI assistance
+```bash
+brew install libomp
 ```
 
-`scripts/` is used instead of a notebook so the same command regenerates the summary with no hidden kernel state.
-
-## Setup
+The Docker image installs `libgomp1` itself. A Linux server does not need the brew step.
 
 ```bash
 python3.11 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-python scripts/eda.py
+make run
+make predict INPUT=future.csv OUTPUT=pred.csv
+make serve
+make test
+make drift-weeks
+make docker-build
+make docker-run
 ```
 
-Outputs:
+`make run` retrains from `data/train.csv`, overwrites `artifacts/model.joblib`, and rewrites `reports/`. It took about 72 seconds on one CPU here. `make predict` reads only the 15 columns known at job start and writes `job_id,p_fail,decision`. Decision is 1 (alert), 0 (ok) or -1 (review).
 
-- `reports/eda/overview.json` — row and column counts, duplicates, time span, target counts
-- `reports/eda/missingness.csv` — dtypes, nulls, cardinality, column role
-- `reports/eda/target_distribution.csv` — class counts and proportions
-- `reports/eda/numeric_summary.csv` — describe() for numeric columns, tagged safe vs leakage
-- `reports/eda/failure_rate_by_category.csv` — failure rate by category level, including tenant
-- `reports/eda/summary.md` — short written readout
+## Layout
 
-## Not done yet
+```
+data/train.csv                 assignment jobs
+data_dictionary.md             column definitions
+imdx/                          training, scoring, drift, metrics
+api/main.py                    HTTP API
+drift_report.py                PSI / KS CLI
+artifacts/model.joblib         served model (also rebuilt by make run)
+reports/                       results, plots, EDA, drift
+tests/                         unit tests
+Dockerfile                     API image
+Makefile                       run, predict, test, drift-weeks, serve, docker
+.env.example                   PORT, model path, abstain switch
+decisions.md                   the write-up
+```
 
-Prioritised after this data pass, in the order the brief asks for them:
+## API
 
-1. Leakage demonstration: one model trained with the post-completion columns, to show how good the leaked score looks.
-2. Time-based and tenant-grouped validation, compared with a random split.
-3. A trivial baseline, a tuned gradient-boosting model, and one further model, scored on expected cost and AUC.
-4. Calibration (Brier, reliability, ECE) and a cost-derived alert threshold with an abstain / review rule.
-5. `drift_report.py`, faithful feature contributions, `POST /predict`, and `make predict`.
+`GET /health` returns the model version.
 
-No secrets belong in this repo. Do not commit `.env` files. The training CSV is the assignment file, not private customer data.
+`POST /predict` with one job, using only fields known at start:
+
+```bash
+curl -s http://127.0.0.1:8000/predict \
+  -H 'content-type: application/json' \
+  -d '{"job_id":"job_1","tenant_id":"tenant_041","file_type":"csv","size_mb":10,"protocol":"https","source":"api","region":"eu-west-1","job_start_ts":"2026-03-02 10:00:00","hour_of_day":10,"day_of_week":0,"concurrent_jobs":1,"queue_depth":2,"dest_latency_ms":20,"chunk_size_mb":8,"quota_warning":0}'
+```
+
+Response:
+
+```json
+{"p_fail": 0.21, "decision": 1, "reasons": [{"feature": "protocol", "contribution": 0.12}], "model_version": "imdx-failwarn-logreg_eng-7832ebc4"}
+```
+
+`reasons` is the top 3 raw columns by absolute contribution. For this model, contribution is coefficient times (value minus the training mean), summed across the one-hot and flag pieces of that column. Positive pushes toward failure.
+
+`POST /predict/batch` takes `{"rows": [ ...same object... ]}`. The response is `{"predictions": [ ... ]}` in the same order.
+
+A broken payload returns 422. `size_mb: -1` is a 422. An unknown file type or tenant is not a 422: the body is valid and `decision` is -1.
+
+Timings I measured, warm, on this machine:
+
+| where | single POST /predict (5 calls after one warmup) | POST /predict/batch, 1000 rows (3 calls after one warmup) |
+|---|---|---|
+| local uvicorn, 127.0.0.1:8000 | median 0.004 s | 0.042 s, 0.023 s, 0.053 s |
+| Docker image, 127.0.0.1:8001 | 0.0071, 0.0063, 0.0059, 0.0052, 0.0053 s | 0.046 s, 0.026 s, 0.046 s |
+
+Both are under 2 seconds. I did not run a larger load test. The first request after process start is slower; I did not count it.
+
+Docker also returned 200 on `GET /health` and 422 on `size_mb: -1`. The first image failed at import (`libgomp.so.1` missing). The image in this repo installs `libgomp1`, and the timings above are from that image. I stopped the container after the check.
+
+## Validation
+
+| scheme | what it holds out | used to choose the model? |
+|---|---|---|
+| T | expanding window. Dev months are March, April, May. June is the test. | dev only |
+| G | 5-fold GroupKFold on `tenant_id` | no, comparison |
+| TG | train on 4/5 of tenants before 1 May, test the other 1/5 from 1 May | no, comparison |
+| R | shuffled stratified 5-fold | no, the flattering comparison |
+
+## Requirements
+
+| id | requirement | status | evidence |
+|---|---|---|---|
+| R1 | leakage audit and a leaky-model demo | Done | `imdx/config.py` `LEAKY`; `reports/eda.md`; `reports/results.md` leakage section |
+| R2 | time and tenant validation, plus a random split | Done | `imdx/validation.py`; `reports/results.md` schemes |
+| R3 | at least 3 models, cost and AUC | Done | prior, `logreg_raw`, `logreg_eng`, LightGBM; June table in `reports/results.md` |
+| R4 | Brier, reliability plot, ECE, calibration tried | Done | `reports/reliability.png`; calibration did not help (`reports/results.md`) |
+| R5 | cost threshold and abstain | Done | `imdx/config.py` `THRESHOLD`; `imdx/ood.py`; `tests/test_rules.py` |
+| R6 | `drift_report.py` on our own validation weeks | Done | `reports/drift_validation_weeks.md` |
+| R7 | top 3 faithful reasons | Done | `imdx/models.py`; `test_linear_contributions_add_up_to_the_logit`; tree path `test_tree_pred_contrib_matches_raw_score` |
+| R8 | API, batch under 2 s, 422, public URL | Partial | local and Docker timings above; 422 covered by `test_negative_size_is_422`. Public URL not deployed |
+| R9 | `make predict` writes `job_id,p_fail,decision` | Done in code | `imdx/predict_cli.py`; `test_cli_columns_and_odd_rows`. Re-checked from a clean clone when that clone is recorded below |
+
+## Stand-ins and assumptions
+
+| assumption | what I did |
+|---|---|
+| Timestamps are UTC | `job_start_ts` is parsed with UTC. Hour and weekday are checked against that. |
+| 1 MB = 2**20 bytes | Used for the partial-bytes ratio. `1e6` is the wrong unit. |
+| Costs are per job and then averaged | Miss 20, false alarm 2, review 4. |
+| The threshold uses probabilities | p* = 2/22. A calibrator is kept only if dev Brier improves by at least 1e-4. None did. |
+| Unseen tenant goes to review | The brief's rule. `ABSTAIN_ON_UNSEEN_TENANT=0` turns it off. Default is on. |
+| Flag cuts came from EDA | 1 GB, queue 100, concurrent 15, latency 500 ms, hours 02–04, on all six months. Dev AUC 0.6283 vs 0.6158 for in-fold quantile bins. |
+| `future.csv` in my own check is not the grader's file | I edit training rows. Dates after 30 June 2026 are allowed and are not themselves a review. |
+| Free host | Not deployed. Cold start and memory limits are unmeasured. The image does not train at startup; it loads `artifacts/model.joblib`. |
+| Reasons | Champion uses coefficient x (value - training mean). TreeSHAP via LightGBM `pred_contrib` is tested and is not what `/predict` returns. |
+| Artifact is committed | Serving and `make predict` work without training. `make run` still rebuilds it from `data/train.csv`. |
+| Pins | `requirements.txt` is pinned, including pandas 3.1.2. `httpx` is there because the API tests use it. |
+
+## Not run
+
+- Public deployment. No Render or Hugging Face token was available in this environment.
+- Any load test past one batch of 1000 rows.
+- The grader's hidden `future.csv`.
+- A second Docker host. I ran `docker build` and `docker run` locally only.
+
+## Deploy this image (about 10 minutes)
+
+I did not deploy it. These are the steps, using the public GitHub repo.
+
+1. Push `main` to GitHub.
+2. Open https://dashboard.render.com and sign in.
+3. New → Blueprint or Web Service → connect the GitHub repo.
+4. Runtime: Docker. Dockerfile path: `Dockerfile`. Instance type: Free.
+5. Environment: `PORT` is set by Render. The image already listens on `${PORT}`. Set `ABSTAIN_ON_UNSEEN_TENANT=1` and `MODEL_PATH=artifacts/model.joblib` if they are not picked up from `.env.example`.
+6. Deploy. The free instance sleeps. Open `https://<service>.onrender.com/health` once, wait for the cold start, then retry.
+7. Check `POST /predict`, `POST /predict` with `size_mb` -1 (expect 422), and a batch of 1000. Record the warm batch time. If it is over 2 seconds, write that down; do not claim the free tier met the limit unless the clock says so.
+
+Hugging Face Spaces is the other option: Docker SDK, and set the Space port to 7860. The process listens on `PORT`, so set `PORT=7860` in the Space variables.
+
+## Clean clone
+
+From a new directory, with the system OpenMP library already installed on macOS:
+
+```bash
+git clone <repo-url> imdx-check
+cd imdx-check
+python3.11 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+rm -f artifacts/model.joblib
+make run
+make test
+make drift-weeks
+```

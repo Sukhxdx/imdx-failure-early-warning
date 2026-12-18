@@ -1,0 +1,1852 @@
+{
+  "champion": "logreg_eng",
+  "model_version": "imdx-failwarn-logreg_eng-7832ebc4",
+  "train_rows": 33257,
+  "june_rows": 6743,
+  "threshold": 0.09090909090909091,
+  "tuning": {
+    "logreg_C": [
+      {
+        "C": 0.01,
+        "dev_logloss": 0.4941540121093633
+      },
+      {
+        "C": 0.03,
+        "dev_logloss": 0.49367492278109465
+      },
+      {
+        "C": 0.1,
+        "dev_logloss": 0.4939898258252015
+      },
+      {
+        "C": 0.3,
+        "dev_logloss": 0.4943310209032141
+      },
+      {
+        "C": 1.0,
+        "dev_logloss": 0.4945333238964267
+      }
+    ],
+    "chosen_C": 0.03,
+    "lightgbm_default_logloss": 0.4967917828249981,
+    "lightgbm_search": [
+      {
+        "params": {
+          "n_estimators": 500,
+          "learning_rate": 0.02,
+          "num_leaves": 4,
+          "min_child_samples": 400,
+          "subsample": 0.7,
+          "colsample_bytree": 0.5,
+          "reg_lambda": 5.0
+        },
+        "dev_logloss": 0.4949248517944951
+      },
+      {
+        "params": {
+          "n_estimators": 200,
+          "learning_rate": 0.1,
+          "num_leaves": 8,
+          "min_child_samples": 200,
+          "subsample": 0.9,
+          "colsample_bytree": 1.0,
+          "reg_lambda": 0.0
+        },
+        "dev_logloss": 0.5003187613844295
+      },
+      {
+        "params": {
+          "n_estimators": 500,
+          "learning_rate": 0.02,
+          "num_leaves": 4,
+          "min_child_samples": 200,
+          "subsample": 1.0,
+          "colsample_bytree": 1.0,
+          "reg_lambda": 5.0
+        },
+        "dev_logloss": 0.4953164661843331
+      },
+      {
+        "params": {
+          "n_estimators": 500,
+          "learning_rate": 0.1,
+          "num_leaves": 8,
+          "min_child_samples": 50,
+          "subsample": 1.0,
+          "colsample_bytree": 0.8,
+          "reg_lambda": 1.0
+        },
+        "dev_logloss": 0.5067006656766214
+      },
+      {
+        "params": {
+          "n_estimators": 200,
+          "learning_rate": 0.02,
+          "num_leaves": 16,
+          "min_child_samples": 400,
+          "subsample": 0.9,
+          "colsample_bytree": 0.8,
+          "reg_lambda": 5.0
+        },
+        "dev_logloss": 0.49632654374337803
+      },
+      {
+        "params": {
+          "n_estimators": 500,
+          "learning_rate": 0.05,
+          "num_leaves": 8,
+          "min_child_samples": 50,
+          "subsample": 0.7,
+          "colsample_bytree": 0.8,
+          "reg_lambda": 5.0
+        },
+        "dev_logloss": 0.5005791509224923
+      },
+      {
+        "params": {
+          "n_estimators": 200,
+          "learning_rate": 0.1,
+          "num_leaves": 16,
+          "min_child_samples": 50,
+          "subsample": 0.9,
+          "colsample_bytree": 0.5,
+          "reg_lambda": 5.0
+        },
+        "dev_logloss": 0.5030265277089006
+      },
+      {
+        "params": {
+          "n_estimators": 500,
+          "learning_rate": 0.05,
+          "num_leaves": 4,
+          "min_child_samples": 400,
+          "subsample": 0.9,
+          "colsample_bytree": 1.0,
+          "reg_lambda": 5.0
+        },
+        "dev_logloss": 0.4970514922808807
+      },
+      {
+        "params": {
+          "n_estimators": 500,
+          "learning_rate": 0.1,
+          "num_leaves": 4,
+          "min_child_samples": 200,
+          "subsample": 0.9,
+          "colsample_bytree": 0.8,
+          "reg_lambda": 0.0
+        },
+        "dev_logloss": 0.5003443881255532
+      },
+      {
+        "params": {
+          "n_estimators": 500,
+          "learning_rate": 0.02,
+          "num_leaves": 16,
+          "min_child_samples": 400,
+          "subsample": 1.0,
+          "colsample_bytree": 1.0,
+          "reg_lambda": 1.0
+        },
+        "dev_logloss": 0.4995487888249334
+      },
+      {
+        "params": {
+          "n_estimators": 500,
+          "learning_rate": 0.05,
+          "num_leaves": 4,
+          "min_child_samples": 400,
+          "subsample": 0.9,
+          "colsample_bytree": 0.5,
+          "reg_lambda": 1.0
+        },
+        "dev_logloss": 0.4963669640518709
+      },
+      {
+        "params": {
+          "n_estimators": 500,
+          "learning_rate": 0.02,
+          "num_leaves": 8,
+          "min_child_samples": 50,
+          "subsample": 1.0,
+          "colsample_bytree": 0.8,
+          "reg_lambda": 0.0
+        },
+        "dev_logloss": 0.49675921283666097
+      },
+      {
+        "params": {
+          "n_estimators": 200,
+          "learning_rate": 0.05,
+          "num_leaves": 16,
+          "min_child_samples": 400,
+          "subsample": 0.9,
+          "colsample_bytree": 0.5,
+          "reg_lambda": 5.0
+        },
+        "dev_logloss": 0.4985724880758125
+      },
+      {
+        "params": {
+          "n_estimators": 500,
+          "learning_rate": 0.1,
+          "num_leaves": 4,
+          "min_child_samples": 50,
+          "subsample": 1.0,
+          "colsample_bytree": 1.0,
+          "reg_lambda": 1.0
+        },
+        "dev_logloss": 0.4999607609978678
+      },
+      {
+        "params": {
+          "n_estimators": 500,
+          "learning_rate": 0.1,
+          "num_leaves": 8,
+          "min_child_samples": 400,
+          "subsample": 0.7,
+          "colsample_bytree": 0.5,
+          "reg_lambda": 5.0
+        },
+        "dev_logloss": 0.5054927657495342
+      }
+    ],
+    "chosen_lightgbm": {
+      "n_estimators": 500,
+      "learning_rate": 0.02,
+      "num_leaves": 4,
+      "min_child_samples": 400,
+      "subsample": 0.7,
+      "colsample_bytree": 0.5,
+      "reg_lambda": 5.0
+    },
+    "chosen_lightgbm_logloss": 0.4949248517944951
+  },
+  "june": {
+    "prior": {
+      "n": 6743,
+      "failure_rate": 0.19827969746403679,
+      "auc": 0.5,
+      "brier": 0.15902038279911987,
+      "logloss": 0.498179755430913,
+      "ece": 0.007451426810552025,
+      "cost": 1.6034406050719265,
+      "alert_share": 1.0,
+      "cost_alert_all": 1.6034406050719265,
+      "cost_alert_none": 3.9655939492807355,
+      "cost_gap_vs_alert_all": {
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n_boot": 800
+      }
+    },
+    "logreg_raw": {
+      "n": 6743,
+      "failure_rate": 0.19827969746403679,
+      "auc": 0.6116159197058256,
+      "brier": 0.15485143773817323,
+      "logloss": 0.4856673323074562,
+      "ece": 0.017062795006709097,
+      "cost": 1.6173809876909389,
+      "alert_share": 0.9939196203470265,
+      "cost_alert_all": 1.6034406050719265,
+      "cost_alert_none": 3.9655939492807355,
+      "cost_gap_vs_alert_all": {
+        "point": 0.013940382619012315,
+        "lo": -0.0006006228681595612,
+        "hi": 0.030565030401898095,
+        "n_boot": 800
+      }
+    },
+    "logreg_eng": {
+      "n": 6743,
+      "failure_rate": 0.19827969746403679,
+      "auc": 0.6315524925766018,
+      "brier": 0.15341966965533635,
+      "logloss": 0.4810681860715672,
+      "ece": 0.01403415074272782,
+      "cost": 1.604923624499481,
+      "alert_share": 0.9991101883434673,
+      "cost_alert_all": 1.6034406050719265,
+      "cost_alert_none": 3.9655939492807355,
+      "cost_gap_vs_alert_all": {
+        "point": 0.0014830194275543551,
+        "lo": -0.002372831084087368,
+        "hi": 0.008601512679816015,
+        "n_boot": 800
+      }
+    },
+    "lightgbm": {
+      "n": 6743,
+      "failure_rate": 0.19827969746403679,
+      "auc": 0.6225233548916949,
+      "brier": 0.1539131318390061,
+      "logloss": 0.4827284012739154,
+      "ece": 0.01277593283558405,
+      "cost": 1.6034406050719265,
+      "alert_share": 1.0,
+      "cost_alert_all": 1.6034406050719265,
+      "cost_alert_none": 3.9655939492807355,
+      "cost_gap_vs_alert_all": {
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n_boot": 800
+      }
+    },
+    "alert_all": {
+      "n": 6743,
+      "auc": null,
+      "brier": null,
+      "logloss": null,
+      "ece": null,
+      "cost": 1.6034406050719265,
+      "alert_share": 1.0
+    },
+    "alert_none": {
+      "n": 6743,
+      "auc": null,
+      "brier": null,
+      "logloss": null,
+      "ece": null,
+      "cost": 3.9655939492807355,
+      "alert_share": 0.0
+    }
+  },
+  "june_reference": {
+    "alert_all": 1.6034406050719265,
+    "alert_none": 3.9655939492807355
+  },
+  "june_champion_gap": {
+    "point": 0.0014830194275543551,
+    "lo": -0.002372831084087368,
+    "hi": 0.008601512679816015,
+    "n_boot": 800
+  },
+  "doubled": {
+    "threshold": 0.16666666666666666,
+    "alert_share": 0.631617974195462,
+    "cost": 2.861634287409165,
+    "alert_all": 3.206881210143853,
+    "gap": {
+      "point": -0.34524692273468816,
+      "lo": -0.45917247515942444,
+      "hi": -0.22656087794750115,
+      "n_boot": 800
+    }
+  },
+  "schemes": {
+    "logreg_eng": {
+      "random": {
+        "n": 40000,
+        "failure_rate": 0.204475,
+        "auc": 0.6324133915138054,
+        "brier": 0.15681594333425702,
+        "logloss": 0.488851821768002,
+        "ece": 0.007904148160688363,
+        "cost": 1.59035,
+        "alert_share": 0.998825,
+        "cost_alert_all": 1.59105,
+        "cost_alert_none": 4.0895
+      },
+      "random_may_jun": {
+        "auc": 0.6265607004515648,
+        "n": 13423
+      },
+      "random_mar_may": {
+        "auc": 0.6300885404924982,
+        "n": 20315
+      },
+      "time_dev": {
+        "n": 20315,
+        "failure_rate": 0.20728525719911395,
+        "auc": 0.6282715985373155,
+        "brier": 0.15877354431842716,
+        "logloss": 0.49367492278109465,
+        "ece": 0.009346082542504765,
+        "cost": 1.5832635983263599,
+        "alert_share": 0.9989170563622939,
+        "cost_alert_all": 1.585429485601772,
+        "cost_alert_none": 4.145705143982279
+      },
+      "group": {
+        "n": 40000,
+        "failure_rate": 0.204475,
+        "auc": 0.6233611623497974,
+        "brier": 0.15752309394655994,
+        "logloss": 0.49111888023547906,
+        "ece": 0.008825535274542818,
+        "cost": 1.59105,
+        "alert_share": 1.0,
+        "cost_alert_all": 1.59105,
+        "cost_alert_none": 4.0895
+      },
+      "tenant_time": {
+        "n": 13423,
+        "failure_rate": 0.20233926841987634,
+        "auc": 0.6184443565954746,
+        "brier": 0.1567627952060356,
+        "logloss": 0.48955470186814437,
+        "ece": 0.00918978533064371,
+        "cost": 1.5953214631602473,
+        "alert_share": 1.0,
+        "cost_alert_all": 1.5953214631602473,
+        "cost_alert_none": 4.046785368397527
+      },
+      "gap_random_minus_group": {
+        "point": 0.009052229164007941,
+        "lo": 0.006353643928568245,
+        "hi": 0.011797579466775853,
+        "n_boot": 800
+      },
+      "gap_random_minus_time": {
+        "point": 0.0018169419551826715,
+        "lo": -0.0006346341269528683,
+        "hi": 0.00401702483602532,
+        "n_boot": 800
+      },
+      "gap_random_minus_tenant_time": {
+        "point": 0.008116343856090169,
+        "lo": 0.0033576810791064115,
+        "hi": 0.01289990855021563,
+        "n_boot": 800
+      }
+    },
+    "lightgbm": {
+      "random": {
+        "n": 40000,
+        "failure_rate": 0.204475,
+        "auc": 0.6238890648704841,
+        "brier": 0.15732272183848126,
+        "logloss": 0.49059295164015004,
+        "ece": 0.004581713510231858,
+        "cost": 1.59105,
+        "alert_share": 1.0,
+        "cost_alert_all": 1.59105,
+        "cost_alert_none": 4.0895
+      },
+      "random_may_jun": {
+        "auc": 0.619197308465289,
+        "n": 13423
+      },
+      "random_mar_may": {
+        "auc": 0.6228473453778179,
+        "n": 20315
+      },
+      "time_dev": {
+        "n": 20315,
+        "failure_rate": 0.20728525719911395,
+        "auc": 0.6219219604746776,
+        "brier": 0.15916938727615096,
+        "logloss": 0.4949248517944951,
+        "ece": 0.009237345455537602,
+        "cost": 1.5852325867585528,
+        "alert_share": 0.9999015505783904,
+        "cost_alert_all": 1.585429485601772,
+        "cost_alert_none": 4.145705143982279
+      },
+      "group": {
+        "n": 40000,
+        "failure_rate": 0.204475,
+        "auc": 0.6228793130746159,
+        "brier": 0.15741227142938105,
+        "logloss": 0.49082090057851563,
+        "ece": 0.006987985799417544,
+        "cost": 1.59105,
+        "alert_share": 1.0,
+        "cost_alert_all": 1.59105,
+        "cost_alert_none": 4.0895
+      },
+      "tenant_time": {
+        "n": 13423,
+        "failure_rate": 0.20233926841987634,
+        "auc": 0.6181317041292547,
+        "brier": 0.15673055574983832,
+        "logloss": 0.489417055686263,
+        "ece": 0.011541151692949895,
+        "cost": 1.5953214631602473,
+        "alert_share": 1.0,
+        "cost_alert_all": 1.5953214631602473,
+        "cost_alert_none": 4.046785368397527
+      },
+      "gap_random_minus_group": {
+        "point": 0.0010097517958682634,
+        "lo": -5.9523472367914416e-05,
+        "hi": 0.002145851308159416,
+        "n_boot": 800
+      },
+      "gap_random_minus_time": {
+        "point": 0.0009253849031403139,
+        "lo": -0.0014639863400337598,
+        "hi": 0.0033841794394730475,
+        "n_boot": 800
+      },
+      "gap_random_minus_tenant_time": {
+        "point": 0.0010656043360343093,
+        "lo": -0.0015098890661270846,
+        "hi": 0.0038047848907339656,
+        "n_boot": 800
+      }
+    }
+  },
+  "calibration": {
+    "chosen": "none",
+    "brier": {
+      "none": 0.15877354431842716,
+      "platt": 0.15916977768294086,
+      "isotonic": 0.15898831793351556
+    }
+  },
+  "calibration_june": {
+    "none": {
+      "brier": 0.15341966965533635,
+      "ece": 0.01403415074272782
+    },
+    "platt": {
+      "brier": 0.1537436640779396,
+      "ece": 0.018574242917096955
+    },
+    "isotonic": {
+      "brier": 0.1535565476817055,
+      "ece": 0.017286775548994597
+    }
+  },
+  "ece_noise_floor": {
+    "mean": 0.011651247989674292,
+    "p95": 0.01598026236153843,
+    "n_sims": 200
+  },
+  "quantile_comparison": {
+    "hand_dev_auc": 0.6282715985373155,
+    "quantile_dev_auc": 0.6157677099565245
+  },
+  "leakage": {
+    "random_5fold_clean": {
+      "n": 40000,
+      "failure_rate": 0.204475,
+      "auc": 0.6212362599924948,
+      "brier": 0.15750871032516264,
+      "logloss": 0.4910661511544081,
+      "ece": 0.006978546051935996,
+      "cost": 1.59105,
+      "alert_share": 1.0,
+      "cost_alert_all": 1.59105,
+      "cost_alert_none": 4.0895
+    },
+    "random_5fold_leaky": {
+      "n": 40000,
+      "failure_rate": 0.204475,
+      "auc": 1.0,
+      "brier": 1.0823577405532108e-06,
+      "logloss": 0.0008476845256913823,
+      "ece": 0.0008471427267204754,
+      "cost": 0.0,
+      "alert_share": 0.204475,
+      "cost_alert_all": 1.59105,
+      "cost_alert_none": 4.0895
+    },
+    "june_leaky": {
+      "n": 6743,
+      "failure_rate": 0.19827969746403679,
+      "auc": 1.0,
+      "brier": 1.0528398215304307e-06,
+      "logloss": 0.0008380660910628982,
+      "ece": 3.273106097265166e-05,
+      "cost": 0.0,
+      "alert_share": 0.19827969746403679,
+      "cost_alert_all": 1.6034406050719265,
+      "cost_alert_none": 3.9655939492807355
+    }
+  },
+  "abstain": {
+    "n": 6743,
+    "n_flagged": 1,
+    "share": 0.00014830194275545008,
+    "trigger_counts": {
+      "out_of_range": 1
+    },
+    "cost_with": 1.605220228384992,
+    "cost_without": 1.604923624499481,
+    "cost_tenant_rule_off": 1.605220228384992
+  },
+  "eda": {
+    "n_rows": 40000,
+    "n_columns": 20,
+    "failure_rate": 0.204475,
+    "n_failures": 8179,
+    "n_tenants": 60,
+    "min_ts": "2026-01-01 00:01:00+00:00",
+    "max_ts": "2026-06-30 23:54:00+00:00",
+    "duplicate_rows": 0,
+    "duplicate_job_id": 0,
+    "null_counts": {
+      "error_code": 31821
+    },
+    "daily_chi2": {
+      "chi2": 178.95791375393944,
+      "p": 0.5079250206746849,
+      "dof": 180,
+      "rows": 181
+    },
+    "weekly_chi2": {
+      "chi2": 24.057588257907675,
+      "p": 0.5726721619412102,
+      "dof": 26,
+      "rows": 27
+    },
+    "tenant_chi2": {
+      "chi2": 239.35781834019022,
+      "p": 1.4152139688010378e-23,
+      "dof": 59,
+      "rows": 60
+    },
+    "tenant_rate_sd": 0.031459082378987084,
+    "tenant_rate_noise_sd": 0.015562744208744084,
+    "tenant_rate_min": 0.1506849315068493,
+    "tenant_rate_max": 0.281203007518797,
+    "tenant_month_interaction": {
+      "lr_stat": 295.24554333834385,
+      "dof": 295,
+      "p": 0.4850213028305159
+    },
+    "max_abs_corr": 0.010772225107142347,
+    "max_abs_corr_pair": [
+      "hour_of_day",
+      "quota_warning"
+    ],
+    "size_cap_mb": 50000.0,
+    "n_at_size_cap": 116,
+    "calm_segment": {
+      "n": 8300,
+      "failure_rate": 0.11024096385542169
+    },
+    "slices": {
+      "sftp": {
+        "n": 7915,
+        "failure_rate": 0.2516740366392925
+      },
+      "quota_warning_1": {
+        "n": 3215,
+        "failure_rate": 0.3387247278382582
+      },
+      "quota_warning_0": {
+        "n": 36785,
+        "failure_rate": 0.1927416066331385
+      },
+      "size_gt_5000": {
+        "n": 1418,
+        "failure_rate": 0.3018335684062059
+      },
+      "latency_500_1000": {
+        "n": 991,
+        "failure_rate": 0.2966700302724521
+      },
+      "queue_gt_100": {
+        "n": 13209,
+        "failure_rate": 0.2484669543493073
+      },
+      "queue_le_100": {
+        "n": 26791,
+        "failure_rate": 0.18278526370796164
+      },
+      "concurrent_gt_15": {
+        "n": 9607,
+        "failure_rate": 0.26897054231289685
+      },
+      "hour_02_04": {
+        "n": 4962,
+        "failure_rate": 0.24163643692059653
+      },
+      "hour_other": {
+        "n": 35038,
+        "failure_rate": 0.19921228380615333
+      },
+      "zip": {
+        "n": 5037,
+        "failure_rate": 0.23466349017272187
+      },
+      "tar_gz": {
+        "n": 4954,
+        "failure_rate": 0.2230520791279774
+      }
+    },
+    "separation": {
+      "actual_duration_s": {
+        "auc": 0.9181486400120424,
+        "separation": 0.9181486400120424,
+        "n": 40000
+      },
+      "retry_count": {
+        "auc": 1.0,
+        "separation": 1.0,
+        "n": 40000
+      },
+      "partial_bytes_transferred": {
+        "auc": 0.40257568086866763,
+        "separation": 0.5974243191313324,
+        "n": 40000
+      },
+      "partial_bytes_over_size_2_20": {
+        "auc": 0.0,
+        "separation": 1.0,
+        "n": 40000
+      },
+      "partial_bytes_over_size_1e6": {
+        "auc": 0.0,
+        "separation": 1.0,
+        "n": 40000
+      },
+      "error_code_present": {
+        "auc": 1.0,
+        "separation": 1.0,
+        "n": 40000
+      },
+      "job_id_number": {
+        "auc": 0.4982501476510622,
+        "separation": 0.5017498523489379,
+        "n": 40000
+      }
+    },
+    "ratio_success_min": 0.9999935443584735,
+    "ratio_success_max": 1.0,
+    "ratio_failure_max": 0.8999617093437863,
+    "june_n": 6743,
+    "june_failure_rate": 0.19827969746403679
+  },
+  "drift": {
+    "weeks": {
+      "reference_n": 26577,
+      "reference": "jobs with job_start_ts before 2026-05-01",
+      "psi_moderate": 0.1,
+      "psi_major": 0.25,
+      "smoothing": "add-one on histogram and category counts",
+      "weeks": [
+        {
+          "week_start": "2026-05-04",
+          "n": 1492,
+          "max_psi": 0.04007253509361108,
+          "n_flagged": 0,
+          "flagged": [],
+          "features": [
+            {
+              "feature": "size_mb",
+              "kind": "numeric",
+              "psi": 0.004652304906915537,
+              "band": "ok",
+              "ks": 0.016516074845905226,
+              "ks_pvalue": 0.8292615590329191,
+              "unseen": []
+            },
+            {
+              "feature": "hour_of_day",
+              "kind": "numeric",
+              "psi": 0.003849483121807544,
+              "band": "ok",
+              "ks": 0.01721569608909157,
+              "ks_pvalue": 0.7896802716129544,
+              "unseen": []
+            },
+            {
+              "feature": "day_of_week",
+              "kind": "numeric",
+              "psi": 0.0014214602424193843,
+              "band": "ok",
+              "ks": 0.01234245660416533,
+              "ks_pvalue": 0.9807113808952612,
+              "unseen": []
+            },
+            {
+              "feature": "concurrent_jobs",
+              "kind": "numeric",
+              "psi": 0.007492630190977164,
+              "band": "ok",
+              "ks": 0.018928610589837525,
+              "ks_pvalue": 0.6846265908556166,
+              "unseen": []
+            },
+            {
+              "feature": "queue_depth",
+              "kind": "numeric",
+              "psi": 0.006411083919500363,
+              "band": "ok",
+              "ks": 0.018583868956416894,
+              "ks_pvalue": 0.7063338001839654,
+              "unseen": []
+            },
+            {
+              "feature": "dest_latency_ms",
+              "kind": "numeric",
+              "psi": 0.008296170848713832,
+              "band": "ok",
+              "ks": 0.016957429880762265,
+              "ks_pvalue": 0.804603016226489,
+              "unseen": []
+            },
+            {
+              "feature": "file_type",
+              "kind": "categorical",
+              "psi": 0.0016102408557435851,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "protocol",
+              "kind": "categorical",
+              "psi": 0.003923730685702498,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "source",
+              "kind": "categorical",
+              "psi": 0.0012360088687295872,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "region",
+              "kind": "categorical",
+              "psi": 0.0015894746890410512,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "chunk_size_mb",
+              "kind": "categorical",
+              "psi": 0.002669561976885531,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "quota_warning",
+              "kind": "categorical",
+              "psi": 0.00011509658338669301,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "tenant_id",
+              "kind": "categorical",
+              "psi": 0.04007253509361108,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            }
+          ]
+        },
+        {
+          "week_start": "2026-05-11",
+          "n": 1524,
+          "max_psi": 0.04077102828050202,
+          "n_flagged": 0,
+          "flagged": [],
+          "features": [
+            {
+              "feature": "size_mb",
+              "kind": "numeric",
+              "psi": 0.006489727243187104,
+              "band": "ok",
+              "ks": 0.015753290320592694,
+              "ks_pvalue": 0.8611948932784619,
+              "unseen": []
+            },
+            {
+              "feature": "hour_of_day",
+              "kind": "numeric",
+              "psi": 0.006607594645381056,
+              "band": "ok",
+              "ks": 0.023309332354451207,
+              "ks_pvalue": 0.4078218609716172,
+              "unseen": []
+            },
+            {
+              "feature": "day_of_week",
+              "kind": "numeric",
+              "psi": 0.0008584078945513598,
+              "band": "ok",
+              "ks": 0.00987962772855222,
+              "ks_pvalue": 0.9987525702629104,
+              "unseen": []
+            },
+            {
+              "feature": "concurrent_jobs",
+              "kind": "numeric",
+              "psi": 0.0014593453897639788,
+              "band": "ok",
+              "ks": 0.008938298137724288,
+              "ks_pvalue": 0.9997892762682169,
+              "unseen": []
+            },
+            {
+              "feature": "queue_depth",
+              "kind": "numeric",
+              "psi": 0.003013232667649189,
+              "band": "ok",
+              "ks": 0.02657402543611953,
+              "ks_pvalue": 0.2561751227857495,
+              "unseen": []
+            },
+            {
+              "feature": "dest_latency_ms",
+              "kind": "numeric",
+              "psi": 0.005689402185348114,
+              "band": "ok",
+              "ks": 0.017300421683659306,
+              "ks_pvalue": 0.7746866745453828,
+              "unseen": []
+            },
+            {
+              "feature": "file_type",
+              "kind": "categorical",
+              "psi": 0.006140932193718812,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "protocol",
+              "kind": "categorical",
+              "psi": 0.00044864093290339726,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "source",
+              "kind": "categorical",
+              "psi": 0.002042394805293671,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "region",
+              "kind": "categorical",
+              "psi": 0.0012668653706458795,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "chunk_size_mb",
+              "kind": "categorical",
+              "psi": 0.0075190658049273836,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "quota_warning",
+              "kind": "categorical",
+              "psi": 5.8999380883169394e-05,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "tenant_id",
+              "kind": "categorical",
+              "psi": 0.04077102828050202,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            }
+          ]
+        },
+        {
+          "week_start": "2026-05-18",
+          "n": 1495,
+          "max_psi": 0.03212441846541248,
+          "n_flagged": 0,
+          "flagged": [],
+          "features": [
+            {
+              "feature": "size_mb",
+              "kind": "numeric",
+              "psi": 0.005030607095898007,
+              "band": "ok",
+              "ks": 0.022050524487250533,
+              "ks_pvalue": 0.49016722984159444,
+              "unseen": []
+            },
+            {
+              "feature": "hour_of_day",
+              "kind": "numeric",
+              "psi": 0.005682135879898551,
+              "band": "ok",
+              "ks": 0.016928611419107453,
+              "ks_pvalue": 0.8055688885060595,
+              "unseen": []
+            },
+            {
+              "feature": "day_of_week",
+              "kind": "numeric",
+              "psi": 0.0013744054825337586,
+              "band": "ok",
+              "ks": 0.016893929584045786,
+              "ks_pvalue": 0.8075449336518614,
+              "unseen": []
+            },
+            {
+              "feature": "concurrent_jobs",
+              "kind": "numeric",
+              "psi": 0.0026533649364772773,
+              "band": "ok",
+              "ks": 0.01440504230592421,
+              "ks_pvalue": 0.9265682347048718,
+              "unseen": []
+            },
+            {
+              "feature": "queue_depth",
+              "kind": "numeric",
+              "psi": 0.008544428139980829,
+              "band": "ok",
+              "ks": 0.03630475869760896,
+              "ks_pvalue": 0.0468116034276842,
+              "unseen": []
+            },
+            {
+              "feature": "dest_latency_ms",
+              "kind": "numeric",
+              "psi": 0.00843748727209588,
+              "band": "ok",
+              "ks": 0.018446558324942908,
+              "ks_pvalue": 0.7141193164344561,
+              "unseen": []
+            },
+            {
+              "feature": "file_type",
+              "kind": "categorical",
+              "psi": 0.0016992312609098673,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "protocol",
+              "kind": "categorical",
+              "psi": 0.002483595566640563,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "source",
+              "kind": "categorical",
+              "psi": 0.004554674725981774,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "region",
+              "kind": "categorical",
+              "psi": 0.0019957716877792935,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "chunk_size_mb",
+              "kind": "categorical",
+              "psi": 0.0013990828675014436,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "quota_warning",
+              "kind": "categorical",
+              "psi": 0.0005955932562193422,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "tenant_id",
+              "kind": "categorical",
+              "psi": 0.03212441846541248,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            }
+          ]
+        },
+        {
+          "week_start": "2026-05-25",
+          "n": 1520,
+          "max_psi": 0.027659664405609685,
+          "n_flagged": 0,
+          "flagged": [],
+          "features": [
+            {
+              "feature": "size_mb",
+              "kind": "numeric",
+              "psi": 0.008839864035692148,
+              "band": "ok",
+              "ks": 0.025353936823093948,
+              "ks_pvalue": 0.3084493217957024,
+              "unseen": []
+            },
+            {
+              "feature": "hour_of_day",
+              "kind": "numeric",
+              "psi": 0.0027448360560517367,
+              "band": "ok",
+              "ks": 0.011030139832027303,
+              "ks_pvalue": 0.9940772437902092,
+              "unseen": []
+            },
+            {
+              "feature": "day_of_week",
+              "kind": "numeric",
+              "psi": 0.0007024641312866843,
+              "band": "ok",
+              "ks": 0.005632417622677327,
+              "ks_pvalue": 0.9999999999420649,
+              "unseen": []
+            },
+            {
+              "feature": "concurrent_jobs",
+              "kind": "numeric",
+              "psi": 0.01346582590265629,
+              "band": "ok",
+              "ks": 0.016780957218647696,
+              "ks_pvalue": 0.8062954435952896,
+              "unseen": []
+            },
+            {
+              "feature": "queue_depth",
+              "kind": "numeric",
+              "psi": 0.005560891950265214,
+              "band": "ok",
+              "ks": 0.013143859055019913,
+              "ks_pvalue": 0.9621708094464856,
+              "unseen": []
+            },
+            {
+              "feature": "dest_latency_ms",
+              "kind": "numeric",
+              "psi": 0.0012553987877535044,
+              "band": "ok",
+              "ks": 0.012892083182332176,
+              "ks_pvalue": 0.9681386532532723,
+              "unseen": []
+            },
+            {
+              "feature": "file_type",
+              "kind": "categorical",
+              "psi": 0.00803613921127292,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "protocol",
+              "kind": "categorical",
+              "psi": 0.0014902017555565468,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "source",
+              "kind": "categorical",
+              "psi": 0.006003871695192417,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "region",
+              "kind": "categorical",
+              "psi": 0.006923551593888413,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "chunk_size_mb",
+              "kind": "categorical",
+              "psi": 0.0060966324110947705,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "quota_warning",
+              "kind": "categorical",
+              "psi": 0.0006888600561920914,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "tenant_id",
+              "kind": "categorical",
+              "psi": 0.027659664405609685,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            }
+          ]
+        },
+        {
+          "week_start": "2026-06-01",
+          "n": 1556,
+          "max_psi": 0.028880367816418593,
+          "n_flagged": 0,
+          "flagged": [],
+          "features": [
+            {
+              "feature": "size_mb",
+              "kind": "numeric",
+              "psi": 0.0075213500891054335,
+              "band": "ok",
+              "ks": 0.01995225978200027,
+              "ks_pvalue": 0.5948276310123208,
+              "unseen": []
+            },
+            {
+              "feature": "hour_of_day",
+              "kind": "numeric",
+              "psi": 0.0019832639044416755,
+              "band": "ok",
+              "ks": 0.016970938495343535,
+              "ks_pvalue": 0.7842913131824828,
+              "unseen": []
+            },
+            {
+              "feature": "day_of_week",
+              "kind": "numeric",
+              "psi": 0.0012038168575727206,
+              "band": "ok",
+              "ks": 0.013083026058153924,
+              "ks_pvalue": 0.9600663326626916,
+              "unseen": []
+            },
+            {
+              "feature": "concurrent_jobs",
+              "kind": "numeric",
+              "psi": 0.007097544822275435,
+              "band": "ok",
+              "ks": 0.02422910855231436,
+              "ks_pvalue": 0.3484457586266283,
+              "unseen": []
+            },
+            {
+              "feature": "queue_depth",
+              "kind": "numeric",
+              "psi": 0.002213698128242529,
+              "band": "ok",
+              "ks": 0.017783632618922796,
+              "ks_pvalue": 0.7341950213210593,
+              "unseen": []
+            },
+            {
+              "feature": "dest_latency_ms",
+              "kind": "numeric",
+              "psi": 0.009849910795359875,
+              "band": "ok",
+              "ks": 0.023900795409139086,
+              "ks_pvalue": 0.36480113824430094,
+              "unseen": []
+            },
+            {
+              "feature": "file_type",
+              "kind": "categorical",
+              "psi": 0.0009506409063246694,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "protocol",
+              "kind": "categorical",
+              "psi": 0.0011541213914671665,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "source",
+              "kind": "categorical",
+              "psi": 0.0026331066843113546,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "region",
+              "kind": "categorical",
+              "psi": 0.004019119303974901,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "chunk_size_mb",
+              "kind": "categorical",
+              "psi": 0.0008569542006996872,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "quota_warning",
+              "kind": "categorical",
+              "psi": 1.777364819416706e-05,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "tenant_id",
+              "kind": "categorical",
+              "psi": 0.028880367816418593,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            }
+          ]
+        },
+        {
+          "week_start": "2026-06-08",
+          "n": 1529,
+          "max_psi": 0.04916226763492716,
+          "n_flagged": 0,
+          "flagged": [],
+          "features": [
+            {
+              "feature": "size_mb",
+              "kind": "numeric",
+              "psi": 0.00691311888432743,
+              "band": "ok",
+              "ks": 0.03236500784902974,
+              "ks_pvalue": 0.09459681378504325,
+              "unseen": []
+            },
+            {
+              "feature": "hour_of_day",
+              "kind": "numeric",
+              "psi": 0.008324675754948711,
+              "band": "ok",
+              "ks": 0.024159202945804537,
+              "ks_pvalue": 0.3617102210449451,
+              "unseen": []
+            },
+            {
+              "feature": "day_of_week",
+              "kind": "numeric",
+              "psi": 0.002110886452793956,
+              "band": "ok",
+              "ks": 0.020811500908561098,
+              "ks_pvalue": 0.5511156867717626,
+              "unseen": []
+            },
+            {
+              "feature": "concurrent_jobs",
+              "kind": "numeric",
+              "psi": 0.005789329259098645,
+              "band": "ok",
+              "ks": 0.01862473325221853,
+              "ks_pvalue": 0.6902426332656004,
+              "unseen": []
+            },
+            {
+              "feature": "queue_depth",
+              "kind": "numeric",
+              "psi": 0.008757736727250741,
+              "band": "ok",
+              "ks": 0.015137205262111708,
+              "ks_pvalue": 0.8897034013705578,
+              "unseen": []
+            },
+            {
+              "feature": "dest_latency_ms",
+              "kind": "numeric",
+              "psi": 0.006327858693942045,
+              "band": "ok",
+              "ks": 0.018071753845884275,
+              "ks_pvalue": 0.7252916566354457,
+              "unseen": []
+            },
+            {
+              "feature": "file_type",
+              "kind": "categorical",
+              "psi": 0.004965778446318134,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "protocol",
+              "kind": "categorical",
+              "psi": 0.002189340677806935,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "source",
+              "kind": "categorical",
+              "psi": 0.0003481136582949774,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "region",
+              "kind": "categorical",
+              "psi": 0.00309664103722808,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "chunk_size_mb",
+              "kind": "categorical",
+              "psi": 0.0017797029510436802,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "quota_warning",
+              "kind": "categorical",
+              "psi": 0.00043526623434736553,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "tenant_id",
+              "kind": "categorical",
+              "psi": 0.04916226763492716,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            }
+          ]
+        },
+        {
+          "week_start": "2026-06-15",
+          "n": 1531,
+          "max_psi": 0.02534777336157804,
+          "n_flagged": 0,
+          "flagged": [],
+          "features": [
+            {
+              "feature": "size_mb",
+              "kind": "numeric",
+              "psi": 0.006511134547052963,
+              "band": "ok",
+              "ks": 0.02451427936233097,
+              "ks_pvalue": 0.34346941792226593,
+              "unseen": []
+            },
+            {
+              "feature": "hour_of_day",
+              "kind": "numeric",
+              "psi": 0.009039988905283933,
+              "band": "ok",
+              "ks": 0.014562986657921384,
+              "ks_pvalue": 0.9140692520355445,
+              "unseen": []
+            },
+            {
+              "feature": "day_of_week",
+              "kind": "numeric",
+              "psi": 0.002069181449569045,
+              "band": "ok",
+              "ks": 0.013455228509586525,
+              "ks_pvalue": 0.9525530667690116,
+              "unseen": []
+            },
+            {
+              "feature": "concurrent_jobs",
+              "kind": "numeric",
+              "psi": 0.004888933034653613,
+              "band": "ok",
+              "ks": 0.013430701229291075,
+              "ks_pvalue": 0.9532581480278584,
+              "unseen": []
+            },
+            {
+              "feature": "queue_depth",
+              "kind": "numeric",
+              "psi": 0.006803584411652047,
+              "band": "ok",
+              "ks": 0.022273129845873485,
+              "ks_pvalue": 0.4624454148607813,
+              "unseen": []
+            },
+            {
+              "feature": "dest_latency_ms",
+              "kind": "numeric",
+              "psi": 0.0031363892999835274,
+              "band": "ok",
+              "ks": 0.02020838996665142,
+              "ks_pvalue": 0.5881034830563157,
+              "unseen": []
+            },
+            {
+              "feature": "file_type",
+              "kind": "categorical",
+              "psi": 0.008340745863706556,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "protocol",
+              "kind": "categorical",
+              "psi": 0.0013064229543644887,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "source",
+              "kind": "categorical",
+              "psi": 0.0001624038753966701,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "region",
+              "kind": "categorical",
+              "psi": 0.0016369704991857032,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "chunk_size_mb",
+              "kind": "categorical",
+              "psi": 0.001362871792677951,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "quota_warning",
+              "kind": "categorical",
+              "psi": 0.001705653681368158,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "tenant_id",
+              "kind": "categorical",
+              "psi": 0.02534777336157804,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            }
+          ]
+        },
+        {
+          "week_start": "2026-06-22",
+          "n": 1697,
+          "max_psi": 0.030047395474263255,
+          "n_flagged": 0,
+          "flagged": [],
+          "features": [
+            {
+              "feature": "size_mb",
+              "kind": "numeric",
+              "psi": 0.006978802361631091,
+              "band": "ok",
+              "ks": 0.021113133453370125,
+              "ks_pvalue": 0.4693616211594104,
+              "unseen": []
+            },
+            {
+              "feature": "hour_of_day",
+              "kind": "numeric",
+              "psi": 0.008193830427130637,
+              "band": "ok",
+              "ks": 0.032718531087298386,
+              "ks_pvalue": 0.06431625450872513,
+              "unseen": []
+            },
+            {
+              "feature": "day_of_week",
+              "kind": "numeric",
+              "psi": 0.0037874819611130065,
+              "band": "ok",
+              "ks": 0.022667705131988902,
+              "ks_pvalue": 0.3798304449312432,
+              "unseen": []
+            },
+            {
+              "feature": "concurrent_jobs",
+              "kind": "numeric",
+              "psi": 0.00468146845084433,
+              "band": "ok",
+              "ks": 0.008550510076579143,
+              "ks_pvalue": 0.9997639066159048,
+              "unseen": []
+            },
+            {
+              "feature": "queue_depth",
+              "kind": "numeric",
+              "psi": 0.0036767648297509987,
+              "band": "ok",
+              "ks": 0.019800506723007538,
+              "ks_pvalue": 0.5524374534038927,
+              "unseen": []
+            },
+            {
+              "feature": "dest_latency_ms",
+              "kind": "numeric",
+              "psi": 0.007727832866390096,
+              "band": "ok",
+              "ks": 0.012774036965649382,
+              "ks_pvalue": 0.9540877418666642,
+              "unseen": []
+            },
+            {
+              "feature": "file_type",
+              "kind": "categorical",
+              "psi": 0.002332242003886756,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "protocol",
+              "kind": "categorical",
+              "psi": 0.001961087847093832,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "source",
+              "kind": "categorical",
+              "psi": 0.0040968907068853104,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "region",
+              "kind": "categorical",
+              "psi": 0.003377522992629492,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "chunk_size_mb",
+              "kind": "categorical",
+              "psi": 0.000635282456830916,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "quota_warning",
+              "kind": "categorical",
+              "psi": 0.0018404532681135849,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            },
+            {
+              "feature": "tenant_id",
+              "kind": "categorical",
+              "psi": 0.030047395474263255,
+              "band": "ok",
+              "ks": null,
+              "ks_pvalue": null,
+              "unseen": []
+            }
+          ]
+        }
+      ]
+    },
+    "shifted": {
+      "n": 1556,
+      "flagged": [
+        {
+          "feature": "size_mb",
+          "kind": "numeric",
+          "psi": 0.2022327571887324,
+          "band": "moderate",
+          "ks": 0.18486977693858064,
+          "ks_pvalue": 1.8975103011159607e-44,
+          "unseen": []
+        },
+        {
+          "feature": "dest_latency_ms",
+          "kind": "numeric",
+          "psi": 0.47194941053845774,
+          "band": "major",
+          "ks": 0.28716711774962855,
+          "ks_pvalue": 8.305879649677979e-108,
+          "unseen": []
+        },
+        {
+          "feature": "file_type",
+          "kind": "categorical",
+          "psi": 15.379638503217448,
+          "band": "major",
+          "ks": null,
+          "ks_pvalue": null,
+          "unseen": [
+            "avro"
+          ]
+        },
+        {
+          "feature": "quota_warning",
+          "kind": "categorical",
+          "psi": 8.972555554696307,
+          "band": "major",
+          "ks": null,
+          "ks_pvalue": null,
+          "unseen": []
+        },
+        {
+          "feature": "tenant_id",
+          "kind": "categorical",
+          "psi": 12.947804453038156,
+          "band": "major",
+          "ks": null,
+          "ks_pvalue": null,
+          "unseen": [
+            "tenant_999"
+          ]
+        }
+      ]
+    }
+  },
+  "reliability_bins": [
+    {
+      "bin": 0,
+      "n": 675,
+      "mean_p": 0.1108669374960281,
+      "mean_y": 0.09925925925925926
+    },
+    {
+      "bin": 1,
+      "n": 674,
+      "mean_p": 0.1322383526367052,
+      "mean_y": 0.11275964391691394
+    },
+    {
+      "bin": 2,
+      "n": 674,
+      "mean_p": 0.1493169540603301,
+      "mean_y": 0.14540059347181009
+    },
+    {
+      "bin": 3,
+      "n": 674,
+      "mean_p": 0.16411624782331008,
+      "mean_y": 0.1661721068249258
+    },
+    {
+      "bin": 4,
+      "n": 674,
+      "mean_p": 0.1804383690424031,
+      "mean_y": 0.18694362017804153
+    },
+    {
+      "bin": 5,
+      "n": 675,
+      "mean_p": 0.1975151691139661,
+      "mean_y": 0.18962962962962962
+    },
+    {
+      "bin": 6,
+      "n": 674,
+      "mean_p": 0.2180012242826486,
+      "mean_y": 0.2032640949554896
+    },
+    {
+      "bin": 7,
+      "n": 674,
+      "mean_p": 0.24309102613195488,
+      "mean_y": 0.22106824925816024
+    },
+    {
+      "bin": 8,
+      "n": 674,
+      "mean_p": 0.28212548799183107,
+      "mean_y": 0.31008902077151335
+    },
+    {
+      "bin": 9,
+      "n": 675,
+      "mean_p": 0.3723145091514191,
+      "mean_y": 0.34814814814814815
+    }
+  ]
+}
