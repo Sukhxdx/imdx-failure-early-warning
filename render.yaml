@@ -1,0 +1,14 @@
+# Render blueprint. Free Docker web service. The image listens on $PORT.
+services:
+  - type: web
+    name: imdx-failure-early-warning
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    healthCheckPath: /health
+    envVars:
+      - key: MODEL_PATH
+        value: artifacts/model.joblib
+      - key: ABSTAIN_ON_UNSEEN_TENANT
+        value: "1"
