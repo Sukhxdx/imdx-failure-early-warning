@@ -12,6 +12,7 @@ import os
 from functools import lru_cache
 
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 
 from imdx.predictor import Predictor
@@ -68,6 +69,30 @@ def get_predictor() -> Predictor:
         return Predictor.load(path)
     except FileNotFoundError as exc:
         raise HTTPException(status_code=503, detail="model artifact is missing") from exc
+
+
+@app.get("/", response_class=HTMLResponse)
+def root():
+    # The browser opens this path. Scoring stays on /predict.
+    model = get_predictor()
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>IMDX failure early warning</title>
+</head>
+<body>
+  <h1>IMDX failure early warning</h1>
+  <p>The service is up. Model <code>{model.model_version}</code>.</p>
+  <ul>
+    <li><a href="/health">GET /health</a> — status</li>
+    <li>POST /predict — one job, returns p_fail, decision, reasons, model_version</li>
+    <li>POST /predict/batch — a list of jobs, same order</li>
+  </ul>
+  <p>decision is 1 (alert), 0 (ok), or -1 (review). A bad payload returns 422.</p>
+</body>
+</html>
+"""
 
 
 @app.get("/health")

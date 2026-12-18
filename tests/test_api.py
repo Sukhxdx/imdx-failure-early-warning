@@ -65,6 +65,13 @@ def test_health(client):
     assert response.json()["model_version"] == "test-model"
 
 
+def test_root_is_a_page(client):
+    response = client.get("/")
+    assert response.status_code == 200
+    assert "IMDX failure early warning" in response.text
+    assert "test-model" in response.text
+
+
 def test_predict_shape_and_codes(client):
     response = client.post("/predict", json=_payload())
     assert response.status_code == 200
